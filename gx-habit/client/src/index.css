@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  /* Default Dark Mode */
+  --theme-bg: #0F172A;
+  --theme-card: #1E293B;
+  --theme-text: #F8FAFC;
+  --theme-muted: #94A3B8;
+  --theme-border: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme='light'] {
+  /* Light Mode */
+  --theme-bg: #F8FAFC;
+  --theme-card: #FFFFFF;
+  --theme-text: #0F172A;
+  --theme-muted: #64748B;
+  --theme-border: rgba(0, 0, 0, 0.1);
+}
+
+@theme {
+  --color-gx-purple: #7C3AED;
+  --color-gx-purple-light: #8B5CF6;
+  --color-gx-purple-dark: #5B21B6;
+  --color-gx-bg: var(--theme-bg);
+  --color-gx-card: var(--theme-card);
+  --color-gx-text: var(--theme-text);
+  --color-gx-muted: var(--theme-muted);
+  --color-gx-border: var(--theme-border);
+  --color-gx-accent: #10B981;
+  --color-gx-danger: #EF4444;
+  --color-gx-warning: #F59E0B;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-gx-bg)] text-[var(--color-gx-text)] antialiased min-h-screen overflow-x-hidden transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-lg border border-[var(--color-gx-border)];
+    background-color: color-mix(in srgb, var(--color-gx-card) 20%, transparent);
+  }
+  .glass-card {
+    @apply backdrop-blur-xl border border-[var(--color-gx-border)] rounded-2xl shadow-xl transition-colors duration-300;
+    background-color: color-mix(in srgb, var(--color-gx-card) 85%, transparent);
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
