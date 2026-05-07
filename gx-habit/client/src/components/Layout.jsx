@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Outlet, NavLink } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { Home, MessageSquare, ShieldCheck, Trophy, Sun, Moon } from 'lucide-react';
 import clsx from 'clsx';
 
 export default function Layout() {
+  const navigate = useNavigate();
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'dark';
   });
@@ -55,6 +56,14 @@ export default function Layout() {
       <main className="flex-1 overflow-y-auto hide-scrollbar relative z-10 pb-20">
         <Outlet />
       </main>
+
+      {/* Add Transaction FAB */}
+      <button 
+        onClick={() => navigate('/add-transaction')}
+        className="absolute bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-[var(--color-gx-purple-light)] to-[var(--color-gx-purple-dark)] rounded-full flex items-center justify-center text-white shadow-lg shadow-[var(--color-gx-purple)]/40 z-30 hover:scale-105 active:scale-95 transition-transform"
+      >
+        <span className="text-3xl font-light mb-1">+</span>
+      </button>
 
       {/* Bottom Navigation */}
       <nav className="absolute bottom-0 w-full h-20 bg-[var(--color-gx-card)]/90 backdrop-blur-xl border-t border-[var(--color-gx-border)] z-20 px-6 flex justify-between items-center rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
